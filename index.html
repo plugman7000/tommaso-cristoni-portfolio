@@ -1,0 +1,439 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tommaso Cristoni — Creative Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #1a3a2a;
+    --green-mid: #2d5a3d;
+    --green-accent: #4a8c5c;
+    --green-light: #7ab893;
+    --green-pale: #c8e6c9;
+    --cream: #f5f0e8;
+    --cream-dark: #ede6d6;
+    --text-dark: #1a2418;
+    --text-mid: #3d5240;
+    --text-light: #6b8f71;
+    --gold: #c9a84c;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background-color: var(--cream); color: var(--text-dark); line-height: 1.7; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(26,58,42,.97); backdrop-filter: blur(10px); padding: 1rem 3rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(122,184,147,.2); }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--cream); letter-spacing: .15em; text-transform: uppercase; }
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav ul a { color: var(--green-pale); text-decoration: none; font-size: .8rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; transition: color .3s; }
+  nav ul a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero { min-height: 100vh; background: linear-gradient(160deg, var(--green-deep) 0%, var(--green-mid) 50%, #3d7a55 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 6rem 2rem 4rem; position: relative; overflow: hidden; }
+  .hero-tag { display: inline-block; background: rgba(201,168,76,.15); border: 1px solid rgba(201,168,76,.4); color: var(--gold); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; padding: .4rem 1.2rem; border-radius: 50px; margin-bottom: 2rem; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(3.5rem, 8vw, 7rem); font-weight: 700; color: var(--cream); line-height: 1.1; margin-bottom: 1.5rem; }
+  .hero h1 span { display: block; color: var(--green-light); }
+  .hero-subtitle { font-size: 1.1rem; color: rgba(200,230,201,.85); font-weight: 300; max-width: 550px; margin-bottom: 3rem; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+  .btn-primary { background: var(--gold); color: var(--green-deep); padding: .9rem 2.2rem; border-radius: 50px; font-weight: 600; font-size: .9rem; text-decoration: none; transition: all .3s; border: 2px solid var(--gold); }
+  .btn-primary:hover { background: transparent; color: var(--gold); }
+  .btn-secondary { border: 2px solid rgba(200,230,201,.4); color: var(--cream); padding: .9rem 2.2rem; border-radius: 50px; font-weight: 500; font-size: .9rem; text-decoration: none; transition: all .3s; }
+  .hero-scroll { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: .5rem; color: rgba(200,230,201,.5); font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, rgba(200,230,201,.5), transparent); animation: sa 2s ease-in-out infinite; }
+  @keyframes sa { 0%,100%{opacity:.3} 50%{opacity:1} }
+
+  /* SECTIONS */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: .7rem; font-weight: 600; letter-spacing: .25em; text-transform: uppercase; color: var(--green-accent); margin-bottom: .75rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; color: var(--green-deep); margin-bottom: 1rem; line-height: 1.2; }
+  .section-divider { width: 50px; height: 3px; background: linear-gradient(to right, var(--green-accent), var(--green-light)); margin-bottom: 3rem; border-radius: 2px; }
+
+  /* ABOUT */
+  .about { background: var(--cream); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .about-text p { color: var(--text-mid); font-size: 1.05rem; margin-bottom: 1.5rem; line-height: 1.8; }
+  .highlight { font-weight: 600; color: var(--green-mid); }
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .stat-card { background: linear-gradient(135deg, var(--green-deep), var(--green-mid)); color: var(--cream); padding: 2rem; border-radius: 16px; text-align: center; }
+  .stat-number { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; color: var(--gold); line-height: 1; margin-bottom: .5rem; }
+  .stat-label { font-size: .8rem; color: var(--green-pale); font-weight: 500; }
+
+  /* WORK */
+  .work { background: var(--cream-dark); }
+  .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .work-card { background: var(--cream); border-radius: 20px; overflow: hidden; border: 1px solid rgba(74,140,92,.12); transition: transform .3s, box-shadow .3s; box-shadow: 0 2px 20px rgba(26,58,42,.06); }
+  .work-card:hover { transform: translateY(-6px); box-shadow: 0 16px 50px rgba(26,58,42,.14); }
+  .work-card-header { background: linear-gradient(135deg, var(--green-mid), var(--green-accent)); padding: 2rem; display: flex; align-items: center; gap: 1rem; }
+  .work-icon { width: 48px; height: 48px; background: rgba(255,255,255,.12); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+  .work-card-title { color: var(--cream); font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 600; margin-bottom: .2rem; }
+  .work-card-role { color: var(--green-pale); font-size: .8rem; font-weight: 500; }
+  .work-card-body { padding: 1.75rem; }
+  .work-card-body ul { list-style: none; display: flex; flex-direction: column; gap: .75rem; }
+  .work-card-body ul li { font-size: .9rem; color: var(--text-mid); padding-left: 1.2rem; position: relative; }
+  .work-card-body ul li::before { content: '→'; position: absolute; left: 0; color: var(--green-accent); }
+  .work-card-body ul li strong { color: var(--green-deep); }
+  .work-date { display: inline-block; font-size: .75rem; color: var(--text-light); background: var(--cream-dark); padding: .25rem .75rem; border-radius: 50px; margin-bottom: 1rem; }
+
+  /* VIDEO SECTION */
+  .video-section { background: var(--green-deep); color: var(--cream); }
+  .video-section .section-title { color: var(--cream); }
+  .video-section .section-label { color: var(--green-light); }
+  .video-section .section-divider { background: linear-gradient(to right, var(--gold), var(--green-light)); }
+
+  .video-feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .video-feature-card { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .video-badge { display: inline-flex; align-items: center; gap: .5rem; font-size: .7rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; padding: .35rem 1rem; border-radius: 50px; margin-bottom: .25rem; }
+  .badge-ai { background: rgba(201,168,76,.15); border: 1px solid rgba(201,168,76,.4); color: var(--gold); }
+  .badge-viral { background: rgba(122,184,147,.12); border: 1px solid rgba(122,184,147,.35); color: var(--green-light); }
+
+  .video-feature-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--cream); font-weight: 600; line-height: 1.3; margin-bottom: .5rem; }
+  .video-feature-desc { font-size: .9rem; color: rgba(200,230,201,.75); line-height: 1.7; }
+
+  .video-stats { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: .5rem; }
+  .video-stat { display: flex; flex-direction: column; gap: .2rem; }
+  .video-stat-number { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--gold); }
+  .video-stat-label { font-size: .7rem; color: rgba(200,230,201,.55); text-transform: uppercase; letter-spacing: .1em; }
+
+  .ig-embed-wrapper { border-radius: 16px; overflow: hidden; background: rgba(255,255,255,.04); border: 1px solid rgba(122,184,147,.15); display: flex; justify-content: center; align-items: flex-start; min-height: 560px; }
+  .ig-embed-wrapper iframe, .ig-embed-wrapper blockquote { border-radius: 12px !important; max-width: 100% !important; width: 100% !important; }
+
+  .video-link-btn { display: inline-flex; align-items: center; gap: .5rem; background: rgba(255,255,255,.07); border: 1px solid rgba(122,184,147,.25); color: var(--green-light); padding: .65rem 1.25rem; border-radius: 50px; font-size: .82rem; font-weight: 500; text-decoration: none; transition: all .3s; align-self: flex-start; }
+  .video-link-btn:hover { background: rgba(122,184,147,.15); border-color: var(--green-light); color: var(--cream); transform: translateY(-2px); }
+
+  /* SKILLS */
+  .skills { background: var(--cream); }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem; }
+  .skill-category { background: var(--cream-dark); border-radius: 16px; padding: 2rem; border-top: 4px solid var(--green-accent); transition: transform .3s; }
+  .skill-category:hover { transform: translateY(-4px); }
+  .skill-category-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--green-deep); margin-bottom: 1.25rem; font-weight: 600; }
+  .skill-tag { display: inline-block; background: rgba(74,140,92,.1); color: var(--green-mid); padding: .3rem .8rem; border-radius: 50px; font-size: .8rem; font-weight: 500; margin: .25rem; border: 1px solid rgba(74,140,92,.2); }
+
+  /* EDUCATION */
+  .education { background: linear-gradient(160deg, var(--green-mid) 0%, var(--green-deep) 100%); color: var(--cream); }
+  .education .section-title { color: var(--cream); }
+  .education .section-label { color: var(--green-light); }
+  .education .section-divider { background: linear-gradient(to right, var(--gold), var(--green-light)); }
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .edu-card { background: rgba(255,255,255,.07); border: 1px solid rgba(122,184,147,.2); border-radius: 16px; padding: 2.5rem; }
+  .edu-degree { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--cream); margin-bottom: .5rem; }
+  .edu-school { font-size: .9rem; color: var(--green-light); font-weight: 600; margin-bottom: 1rem; }
+  .edu-badge { display: inline-block; background: rgba(201,168,76,.15); border: 1px solid rgba(201,168,76,.3); color: var(--gold); font-size: .75rem; padding: .25rem .75rem; border-radius: 50px; margin-bottom: 1rem; font-weight: 600; }
+  .edu-detail { font-size: .85rem; color: rgba(200,230,201,.7); line-height: 1.6; }
+
+  /* CONTACT */
+  .contact { background: var(--cream-dark); text-align: center; }
+  .contact-box { max-width: 600px; margin: 0 auto; }
+  .contact p { color: var(--text-mid); font-size: 1.05rem; margin-bottom: 2.5rem; }
+  .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .contact-link { display: flex; align-items: center; gap: .5rem; background: var(--green-deep); color: var(--cream); padding: .75rem 1.5rem; border-radius: 50px; text-decoration: none; font-size: .9rem; font-weight: 500; transition: all .3s; }
+  .contact-link:hover { background: var(--green-accent); transform: translateY(-2px); }
+
+  footer { background: var(--green-deep); color: rgba(200,230,201,.5); text-align: center; padding: 2rem; font-size: .8rem; }
+  footer span { color: var(--green-light); }
+
+  @media(max-width:900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    .about-grid, .work-grid, .edu-grid, .video-feature-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    section { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Tommaso Cristoni</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#videos">Content</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-tag">Creative Strategist &amp; Fashion Entrepreneur</div>
+  <h1>Tommaso<span>Cristoni</span></h1>
+  <p class="hero-subtitle">Trilingual founder at the intersection of luxury streetwear, AI-driven operations, and digital storytelling.</p>
+  <div class="hero-cta">
+    <a href="#work" class="btn-primary">View My Work</a>
+    <a href="#contact" class="btn-secondary">Get in Touch</a>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div><span>Scroll</span></div>
+</section>
+
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-label">Who I Am</div>
+        <h2 class="section-title">Creative Strategy Meets Commercial Vision</h2>
+        <div class="section-divider"></div>
+        <p>I'm a <span class="highlight">Business Management student at the University of Birmingham</span> (1st Class Honours, Expected 2026) and a founder who has built from nothing — starting an independent clothing label and a 6-figure marketing agency before most people finish their degree.</p>
+        <p>My edge: I combine <span class="highlight">avant-garde aesthetic vision</span> with data-backed commercial strategy. I understand what makes content move culture — and how to build systems that scale it.</p>
+        <p>Native Italian, fluent Spanish, and English — with a deep understanding of Italian, UK, and worldwide youth subcultures.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-number">6-fig</div><div class="stat-label">Revenue scaled at Luvvette</div></div>
+        <div class="stat-card"><div class="stat-number">3</div><div class="stat-label">Languages: IT / ES / EN</div></div>
+        <div class="stat-card"><div class="stat-number">+30%</div><div class="stat-label">Output via AI workflows</div></div>
+        <div class="stat-card"><div class="stat-number">+20%</div><div class="stat-label">Organic engagement lifts</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="container">
+    <div class="section-label">Experience</div>
+    <h2 class="section-title">Professional Work</h2>
+    <div class="section-divider"></div>
+    <div class="work-grid">
+
+      <div class="work-card">
+        <div class="work-card-header">
+          <div class="work-icon">🏷️</div>
+          <div><div class="work-card-title">Final Judgement</div><div class="work-card-role">Founder &amp; Creative Director</div></div>
+        </div>
+        <div class="work-card-body">
+          <div class="work-date">Sep 2023 – Present · Birmingham, UK</div>
+          <ul>
+            <li><strong>Brand Architecture:</strong> Founded and bootstrapped an independent clothing label, managing the full product lifecycle from mood-boarding to DTC distribution.</li>
+            <li><strong>Content Production:</strong> Orchestrated high-concept editorial shoots and viral short-form video content.</li>
+            <li><strong>Operations:</strong> Implemented lean inventory management and automated fulfillment workflows to maintain profitability while scaling.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-card-header">
+          <div class="work-icon">📈</div>
+          <div><div class="work-card-title">SAVED Marketing</div><div class="work-card-role">Founder &amp; Director</div></div>
+        </div>
+        <div class="work-card-body">
+          <div class="work-date">Sep 2023 – Feb 2025 · Birmingham, UK</div>
+          <ul>
+            <li><strong>High-Growth Scaling:</strong> Outsourced marketing arm for Luvvette, a 6-figure e-commerce fashion brand.</li>
+            <li><strong>Creative Execution:</strong> Produced high-fidelity video for <strong>Royal Mail, Sandbox VR, and The Economist</strong>.</li>
+            <li><strong>AI Integration:</strong> Custom AI agent workflows for automated lead generation — +30% output.</li>
+            <li><strong>Performance:</strong> 15–20% increases in organic engagement via iterative hook testing.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-card-header">
+          <div class="work-icon">🎪</div>
+          <div><div class="work-card-title">POCUS Frimley</div><div class="work-card-role">Marketing &amp; Logistics Director</div></div>
+        </div>
+        <div class="work-card-body">
+          <div class="work-date">Surrey, UK</div>
+          <ul>
+            <li><strong>Event Curation:</strong> Managed on-site logistics and real-time social coverage for high-profile industry events.</li>
+            <li><strong>Content Distribution:</strong> Multi-channel strategies to maximise post-event digital reach.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-card-header">
+          <div class="work-icon">🤝</div>
+          <div><div class="work-card-title">Birmingham Solutions</div><div class="work-card-role">Sales Representative</div></div>
+        </div>
+        <div class="work-card-body">
+          <div class="work-date">May – Aug 2023 · Birmingham, UK</div>
+          <ul>
+            <li><strong>Direct Negotiation:</strong> Refined high-pressure communication and objection-handling, consistently exceeding weekly KPIs.</li>
+            <li><strong>Resilience:</strong> Built mental clarity and focus through direct sales across Birmingham.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="video-section" id="videos">
+  <div class="container">
+    <div class="section-label">Final Judgement — In Action</div>
+    <h2 class="section-title">Content &amp; Creative Work</h2>
+    <div class="section-divider"></div>
+
+    <div class="video-feature-grid">
+
+      <div class="video-feature-card">
+        <div>
+          <div class="video-badge badge-ai">🤖 AI-Powered Creative</div>
+          <h3 class="video-feature-title">AI-Generated Product Teaser — Leopard Zip Up</h3>
+          <p class="video-feature-desc">
+            Using AI image and video generation tools to produce high-concept product content that rivals studio-quality shoots — at a fraction of the cost and time. This teaser for the Leopard Zip Up drop demonstrates how Final Judgement leverages emerging technology to stay ahead of the content curve.
+          </p>
+          <div class="video-stats">
+            <div class="video-stat">
+              <span class="video-stat-number">AI</span>
+              <span class="video-stat-label">Generated</span>
+            </div>
+            <div class="video-stat">
+              <span class="video-stat-number">£0</span>
+              <span class="video-stat-label">Studio Cost</span>
+            </div>
+            <div class="video-stat">
+              <span class="video-stat-number">🐆</span>
+              <span class="video-stat-label">Drop Teaser</span>
+            </div>
+          </div>
+        </div>
+        <div class="ig-embed-wrapper">
+          <blockquote class="instagram-media"
+            data-instgrm-permalink="https://www.instagram.com/reel/DV11AC1jYW7/"
+            data-instgrm-version="14"
+            style="background:#FFF;border:0;border-radius:12px;box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15);margin:1px;max-width:100%;min-width:326px;padding:0;width:99.375%;">
+          </blockquote>
+        </div>
+        <a href="https://www.instagram.com/reel/DV11AC1jYW7/" target="_blank" class="video-link-btn">↗ View on Instagram</a>
+      </div>
+
+      <div class="video-feature-card">
+        <div>
+          <div class="video-badge badge-viral">🔥 Viral Marketing Case Study</div>
+          <h3 class="video-feature-title">100K Views in 4 Days — The Italian Market Play</h3>
+          <p class="video-feature-desc">
+            Identified a strategic gap: US streetwear marketing mechanics — community hype, scarcity drops, and engagement-driven captions — were largely untapped in Italy. Transposed proven viral frameworks into Italian-language content targeting an underserved but culturally aligned audience. The result: 100,000+ views in 4 days, 5,700+ comments, and a surge in Italian market demand.
+          </p>
+          <div class="video-stats">
+            <div class="video-stat">
+              <span class="video-stat-number">100K+</span>
+              <span class="video-stat-label">Views in 4 days</span>
+            </div>
+            <div class="video-stat">
+              <span class="video-stat-number">5,770</span>
+              <span class="video-stat-label">Comments</span>
+            </div>
+            <div class="video-stat">
+              <span class="video-stat-number">🇮🇹</span>
+              <span class="video-stat-label">New Market</span>
+            </div>
+          </div>
+        </div>
+        <div class="ig-embed-wrapper">
+          <blockquote class="instagram-media"
+            data-instgrm-permalink="https://www.instagram.com/reel/DWAEI5ojUmE/"
+            data-instgrm-version="14"
+            style="background:#FFF;border:0;border-radius:12px;box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15);margin:1px;max-width:100%;min-width:326px;padding:0;width:99.375%;">
+          </blockquote>
+        </div>
+        <a href="https://www.instagram.com/reel/DWAEI5ojUmE/" target="_blank" class="video-link-btn">↗ View on Instagram</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <div class="container">
+    <div class="section-label">Capabilities</div>
+    <h2 class="section-title">Skills &amp; Tools</h2>
+    <div class="section-divider"></div>
+    <div class="skills-grid">
+      <div class="skill-category">
+        <div class="skill-category-title">🗣️ Languages</div>
+        <span class="skill-tag">Italian (Native)</span>
+        <span class="skill-tag">Spanish (Fluent)</span>
+        <span class="skill-tag">English (Native/Bilingual)</span>
+      </div>
+      <div class="skill-category">
+        <div class="skill-category-title">🎬 Creative Suite</div>
+        <span class="skill-tag">CapCut</span>
+        <span class="skill-tag">Higgsfield AI</span>
+        <span class="skill-tag">Mobile Cinematography</span>
+        <span class="skill-tag">Content Creation</span>
+        <span class="skill-tag">Art Direction</span>
+      </div>
+      <div class="skill-category">
+        <div class="skill-category-title">📱 Digital Marketing</div>
+        <span class="skill-tag">Meta Ads Manager</span>
+        <span class="skill-tag">TikTok Creative Center</span>
+        <span class="skill-tag">SEO for E-commerce</span>
+        <span class="skill-tag">Shopify</span>
+      </div>
+      <div class="skill-category">
+        <div class="skill-category-title">🤖 AI &amp; Tech</div>
+        <span class="skill-tag">Prompt Engineering</span>
+        <span class="skill-tag">AI Agent Workflows</span>
+        <span class="skill-tag">Advanced MS Excel</span>
+        <span class="skill-tag">CRM (Salesforce/HubSpot)</span>
+        <span class="skill-tag">AI Image &amp; Video Gen</span>
+      </div>
+      <div class="skill-category">
+        <div class="skill-category-title">🏭 Brand Operations</div>
+        <span class="skill-tag">DTC Brand Architecture</span>
+        <span class="skill-tag">Product Lifecycle Mgmt</span>
+        <span class="skill-tag">Manufacturing Coordination</span>
+        <span class="skill-tag">Lean Inventory</span>
+      </div>
+      <div class="skill-category">
+        <div class="skill-category-title">✨ Interests</div>
+        <span class="skill-tag">Streetwear Archive</span>
+        <span class="skill-tag">AI Creative Direction</span>
+        <span class="skill-tag">International Fashion</span>
+        <span class="skill-tag">Skateboarding</span>
+        <span class="skill-tag">Sailing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="education" id="education">
+  <div class="container">
+    <div class="section-label">Academic Background</div>
+    <h2 class="section-title">Education</h2>
+    <div class="section-divider"></div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-degree">BSc Business Management</div>
+        <div class="edu-school">University of Birmingham</div>
+        <div class="edu-badge">1st Class Honours · Expected 2026</div>
+        <p class="edu-detail">Relevant modules: Crisis Management, International Human Resource Management, Globalisation, Innovation &amp; Competitiveness, and Strategic Global Communications.</p>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">International Baccalaureate (IB) Diploma</div>
+        <div class="edu-school">King Edward's School Witley</div>
+        <div class="edu-badge">2022</div>
+        <p class="edu-detail">A rigorous internationally recognised pre-university qualification focusing on breadth of knowledge and critical thinking across multiple disciplines.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-box">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Let's Connect</h2>
+      <div class="section-divider" style="margin:0 auto 2rem;"></div>
+      <p>Open to exciting opportunities, collaborations, and creative conversations — especially within luxury fashion and brand strategy.</p>
+      <div class="contact-links">
+        <a href="mailto:tomcristoni@gmail.com" class="contact-link">✉️ tomcristoni@gmail.com</a>
+        <a href="tel:+447599601634" class="contact-link">📞 07599 601634</a>
+        <a href="https://linkedin.com/in/tommasocristoni" class="contact-link" target="_blank">💼 LinkedIn</a>
+        <a href="https://www.instagram.com/finaljudgementt" class="contact-link" target="_blank">📸 @finaljudgementt</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 <span>Tommaso Cristoni</span> 🌿 Creative Strategist &amp; Fashion Entrepreneur · Birmingham, UK</p>
+</footer>
+
+<script async src="//www.instagram.com/embed.js"></script>
+
+</body>
+</html>
